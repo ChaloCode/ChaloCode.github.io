@@ -38,6 +38,11 @@ layout: default
           </h1>
           {%- endif %}
           {% include page__meta.html %}
+          {% if page.path contains '_posts/articles/' and page.header.teaser and page.header.image == nil and page.header.video.id == nil %}
+            <img class="page__article-cover"
+                 src="{{ page.header.teaser | relative_url }}"
+                 alt="{{ page.header.image_description | escape_once }}">
+          {% endif %}
         </header>
       {% endunless %}
 

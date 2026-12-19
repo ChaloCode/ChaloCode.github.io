@@ -228,6 +228,16 @@ body {
   }
 }
 
+.page__article-cover {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+  margin: 1em auto 1.5em;
+}
+
 .page__video {
   max-width: 960px;
   margin-inline: auto;
