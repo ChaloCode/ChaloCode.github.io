@@ -5,40 +5,7 @@ layout: default
 {% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
   {% include page__hero.html %}
 {% elsif page.header.video.id and page.header.video.provider %}
-<style type="text/css" media="screen">
-  .youtbe-custom {
-      display: flex;
-      justify-content: space-between;
-      width: 100%;
-  }
-  .youtbe-custom > .responsive-video-container {
-      position: relative;
-      padding-bottom: 20%;
-      height: 0;
-      overflow: hidden;
-      max-width: 70%;
-      flex: 1;
-      text-align: left;
-      align-content: center;
-      margin: auto;
-  }
-
-  @media (max-width: 768px) {
-    .responsive-video-container {
-      max-width: 100%;
-    }
-    .youtbe-custom > .responsive-video-container {
-      position: relative;
-      margin-bottom: 1em;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      max-width: 100%;
-    }
-  }
-</style>
-
-  <div class="youtbe-custom">
+  <div class="page__video">
     {% include page__hero_video.html %}
   </div>
 {% endif %}

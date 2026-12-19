@@ -88,6 +88,8 @@
   overflow: hidden;
 
   img {
+    display: block;
+    height: auto;
     width: 100%;
   }
 }
@@ -120,6 +122,31 @@
 /*
    List view
    ========================================================================== */
+
+.archive__summary {
+  display: grid;
+  gap: 0.75em;
+  margin-bottom: 2em;
+  align-items: center;
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin: 0 0 0.4em;
+  }
+
+  .archive__thumbnail {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: $border-radius;
+  }
+
+  @include breakpoint($medium) {
+    &--illustrated {
+      grid-template-columns: 30% minmax(0, 1fr);
+    }
+  }
+}
 
 .list__item {
   .page__meta {
@@ -216,16 +243,6 @@
     @include breakpoint($medium) {
       display: block;
       font-size: $type-size-6;
-    }
-  }
-
-  .archive__item-teaser {
-    @include breakpoint($small) {
-      max-height: 200px;
-    }
-
-    @include breakpoint($medium) {
-      max-height: 120px;
     }
   }
 }

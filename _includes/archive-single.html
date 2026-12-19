@@ -9,67 +9,6 @@
 {% else %}
   {% assign title = post.title %}
 {% endif %}
-<style type="text/css" media="screen">
-  .container {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .box {
-    flex: 1;
-    text-align: left;
-    align-content: center;
-    margin: 10px 10px 20px 10px;
-  }
-
-  .box:first-child {
-    max-width: 22%;
-  }
-
-  .box:last-child {
-    margin-left: 20px;
-  }
-
-  .post-image-custom {
-    width: 100%;
-    height: 125px;
-    object-fit: cover;
-  }
-
-  .table-text-custom {
-    margin: 0;
-  }
-
-  .title-custom > p {
-    margin: 1px;
-  }
-
-  @media (max-width: 768px) {
-    .container {
-      flex-direction: column;
-    }
-    .box {
-      margin: 0;
-    }
-    .box:first-child {
-      max-width: 100%;
-      margin-bottom: 5px;
-    }
-    .box:last-child {
-      margin-left: 0;
-      margin-bottom: 40px;
-    }
-    .post-image-custom {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-    }
-    .table-text-custom {
-      margin: 0;
-      margin-bottom: 10px;
-    }
-  }
-</style>
 
 <div class="{{ include.type | default: 'list' }}__item">
   <article
@@ -77,10 +16,12 @@
     itemscope
     itemtype="https://schema.org/CreativeWork"
     {% if post.locale %} lang="{{ post.locale }}" {% endif %}>
-    {% if include.type == "grid" and teaser %}
+    {% if include.type == "grid" %}
+    {% if teaser %}
     <div class="archive__item-teaser">
       <img src="{{ teaser | relative_url }}" alt="" />
     </div>
+    {% endif %}
     <h2 class="archive__item-title no_toc" itemprop="headline">
       {% if post.link %}
       <a href="{{ post.link }}">{{ title }}</a>
@@ -93,22 +34,18 @@
       {% endif %}
     </h2>
 
-    {% endif %} {% if include.type == "grid" and teaser %} {% if post.excerpt %}
+    {% if post.excerpt %}
     <p class="archive__item-excerpt" itemprop="description">
       {{ post.excerpt | markdownify | strip_html | truncate: 160 }}
     </p>
-    {% endif %} {% else %} {% if post.excerpt %}
-    <div class="container">
-      <div class="box">
-        <img
-          src="{{ teaser | relative_url }}"
-          class="post-image-custom"
-          width="300"
-          height="169"
-        />
-      </div>
-      <div class="box">
-        <h2 class="table-text-custom" itemprop="headline">
+    {% endif %}
+    {% else %}
+    <div class="archive__summary{% if teaser %} archive__summary--illustrated{% endif %}">
+      {% if teaser %}
+      <img src="{{ teaser | relative_url }}" alt="" class="archive__thumbnail" />
+      {% endif %}
+      <div>
+        <h2 itemprop="headline">
           {% if post.link %}
           <a href="{{ post.link }}">{{ title }}</a>
           <a href="{{ post.url | relative_url }}" rel="permalink"
@@ -117,12 +54,13 @@
           >
           {% else %}
           <a href="{{ post.url | relative_url }}" rel="permalink">
-            <div class="title-custom">{{ title }}</div>
+            {{ title }}
           </a>
           {% endif %}
         </h2>
+        {% if post.excerpt %}
         <p
-          class="archive__item-excerpt text-description-custom"
+          class="archive__item-excerpt"
           itemprop="description"
         >
           {{ post.excerpt | markdownify | strip_html | truncate: 160 }}

@@ -228,6 +228,11 @@ body {
   }
 }
 
+.page__video {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
 .page__hero-image {
   width: 100%;
   height: auto;
