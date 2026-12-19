@@ -10,6 +10,9 @@
   {% assign title = post.title %}
 {% endif %}
 
+{% assign article_url = post.url | relative_url %}
+{% assign article_url = post.link | default: article_url %}
+
 <div class="{{ include.type | default: 'list' }}__item">
   <article
     class="archive__item"
@@ -18,9 +21,9 @@
     {% if post.locale %} lang="{{ post.locale }}" {% endif %}>
     {% if include.type == "grid" %}
     {% if teaser %}
-    <div class="archive__item-teaser">
-      <img src="{{ teaser | relative_url }}" alt="" />
-    </div>
+    <a class="archive__item-teaser" href="{{ article_url | escape_once }}">
+      <img src="{{ teaser | relative_url }}" alt="{{ title | strip_html | strip | escape_once }}" />
+    </a>
     {% endif %}
     <h2 class="archive__item-title no_toc" itemprop="headline">
       {% if post.link %}
@@ -42,7 +45,9 @@
     {% else %}
     <div class="archive__summary{% if teaser %} archive__summary--illustrated{% endif %}">
       {% if teaser %}
-      <img src="{{ teaser | relative_url }}" alt="" class="archive__thumbnail" />
+      <a href="{{ article_url | escape_once }}">
+        <img src="{{ teaser | relative_url }}" alt="{{ title | strip_html | strip | escape_once }}" class="archive__thumbnail" />
+      </a>
       {% endif %}
       <div>
         <h2 itemprop="headline">
