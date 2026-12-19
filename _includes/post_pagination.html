@@ -1,12 +1,40 @@
-{% if page.previous or page.next %}
+{% assign previous_post = page.previous %}
+{% assign next_post = page.next %}
+{% assign section_posts = nil %}
+
+{% if page.path contains '_posts/articles/' %}
+  {% assign section_posts = site.posts | where_exp: 'post', "post.path contains '_posts/articles/'" %}
+{% elsif page.path contains '_posts/libro-testing-net/' %}
+  {% assign section_posts = site.posts | where_exp: 'post', "post.path contains '_posts/libro-testing-net/'" | sort: 'url' | reverse %}
+{% endif %}
+
+{% if section_posts %}
+  {% assign previous_post = nil %}
+  {% assign next_post = nil %}
+  {% for section_post in section_posts %}
+    {% if section_post.url == page.url %}
+      {% unless forloop.last %}
+        {% assign previous_index = forloop.index %}
+        {% assign previous_post = section_posts[previous_index] %}
+      {% endunless %}
+      {% unless forloop.first %}
+        {% assign next_index = forloop.index0 | minus: 1 %}
+        {% assign next_post = section_posts[next_index] %}
+      {% endunless %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% if previous_post or next_post %}
   <nav class="pagination">
-    {% if page.previous %}
-      <a href="{{ page.previous.url | relative_url }}" class="pagination--pager" title="{{ page.previous.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
+    {% if previous_post %}
+      <a href="{{ previous_post.url | relative_url }}" class="pagination--pager" title="{{ previous_post.title | markdownify | strip_html | escape_once }}">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
     {% else %}
       <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
     {% endif %}
-    {% if page.next %}
-      <a href="{{ page.next.url | relative_url }}" class="pagination--pager" title="{{ page.next.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
+    {% if next_post %}
+      <a href="{{ next_post.url | relative_url }}" class="pagination--pager" title="{{ next_post.title | markdownify | strip_html | escape_once }}">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
     {% else %}
       <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
     {% endif %}
