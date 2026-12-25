@@ -2,11 +2,9 @@
 layout: single
 title: Libro Testing en .NET
 permalink: /libro-de-testing-en-net/
-author_profile: true
+author_profile: false
 header:
   teaser: "/assets/images/book/testing-net/miniatura-libro.png"
-sidebar:
-  nav: "libro"
 ---
 
 <a href="https://a.co/d/eY75l4q" target="_blank" rel="noopener noreferrer" style="display: block; text-align: center;">

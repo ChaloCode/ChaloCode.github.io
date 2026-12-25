@@ -6,8 +6,8 @@ main:
     url: /cursos/
   - title: "PODCAST"
     url: /podcast/
-  - title: "LIBRO"
-    url: /libro-de-testing-en-net/
+  - title: "LIBROS"
+    url: /libros/
   - title: "ARTÍCULOS"
     url: /articulos/
   - title: "COMUNIDAD"
